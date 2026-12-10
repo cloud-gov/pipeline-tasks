@@ -31,6 +31,7 @@ ${TERRAFORM} -chdir=${DIR} get -update > terraform-get-output.txt
 
 init_args=(
   "-backend=true"
+  "-lockfile=readonly"
   "-backend-config=encrypt=true"
   "-backend-config=bucket=${S3_TFSTATE_BUCKET}"
   "-backend-config=key=${STACK_NAME}/terraform.tfstate"
